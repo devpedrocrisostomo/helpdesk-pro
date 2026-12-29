@@ -1,6 +1,16 @@
 # HelpDesk Pro
 
-API REST para gestao de chamados tecnicos usando Java 21, Jakarta EE, JAX-RS, JPA/Hibernate, CDI, PostgreSQL, JWT e Docker.
+[![CI](https://github.com/devpedrocrisostomo/helpdesk-pro/actions/workflows/ci.yml/badge.svg)](https://github.com/devpedrocrisostomo/helpdesk-pro/actions/workflows/ci.yml)
+
+Sistema de gestão de chamados técnicos: API REST em Java 21 e Jakarta EE, banco PostgreSQL e frontend web servido pelo WildFly.
+
+## O que o sistema faz
+
+- Abertura, atribuição e acompanhamento de chamados, com prioridade, status e histórico de mudanças.
+- Três perfis de acesso (`ADMIN`, `TECHNICIAN` e `CLIENT`), cada um com permissões próprias.
+- Comentários por chamado e painel com totais por status e prioridade.
+- Autenticação com JWT e senhas protegidas com BCrypt.
+- Ambiente completo com Docker Compose.
 
 ## Stack
 
@@ -224,3 +234,15 @@ Proximas etapas naturais:
 - Filtros e paginacao em listagens.
 - Testes automatizados de permissao por perfil.
 - Testes automatizados de API.
+
+## Testes
+
+```bash
+mvn verify
+```
+
+Os testes atuais cobrem a geração e a validação de tokens JWT e o hash de senhas. Eles rodam a cada push e pull request pelo GitHub Actions.
+
+## Autor
+
+Pedro Crisóstomo · [LinkedIn](https://www.linkedin.com/in/pedro-cris%C3%B3stomo-190191326) · [GitHub](https://github.com/devpedrocrisostomo)
