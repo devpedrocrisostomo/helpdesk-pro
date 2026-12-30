@@ -1,6 +1,7 @@
 package com.helpdeskpro.exception;
 
 import com.helpdeskpro.dto.error.ErrorResponse;
+import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.ext.ExceptionMapper;
@@ -14,12 +15,12 @@ public class ValidationExceptionMapper implements ExceptionMapper<ConstraintViol
     public Response toResponse(ConstraintViolationException exception) {
         List<String> details = exception.getConstraintViolations()
                 .stream()
-                .map(violation -> violation.getPropertyPath() + ": " + violation.getMessage())
+                .map(ConstraintViolation::getMessage)
                 .toList();
 
         ErrorResponse error = new ErrorResponse(
                 Response.Status.BAD_REQUEST.getStatusCode(),
-                "Dados invalidos.",
+                "Dados inválidos.",
                 details
         );
 

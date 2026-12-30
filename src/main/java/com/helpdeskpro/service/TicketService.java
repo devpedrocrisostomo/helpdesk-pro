@@ -130,7 +130,7 @@ public class TicketService {
 
     private Ticket getTicket(Long id) {
         return ticketRepository.findById(id)
-                .orElseThrow(() -> new ApiException(Response.Status.NOT_FOUND, "Chamado nao encontrado."));
+                .orElseThrow(() -> new ApiException(Response.Status.NOT_FOUND, "Chamado não encontrado."));
     }
 
     private void applyRequest(Ticket ticket, TicketRequest request, User currentUser) {
@@ -179,7 +179,7 @@ public class TicketService {
                 && ticket.getClient().getEmail().equalsIgnoreCase(currentUser.getEmail())) {
             return;
         }
-        throw new ApiException(Response.Status.FORBIDDEN, "Usuario sem permissao para acessar este chamado.");
+        throw new ApiException(Response.Status.FORBIDDEN, "Usuário sem permissão para acessar este chamado.");
     }
 
     private void ensureCanWorkOnTicket(Ticket ticket, User currentUser) {
@@ -191,7 +191,7 @@ public class TicketService {
                 && ticket.getAssignedTechnician().getId().equals(currentUser.getId())) {
             return;
         }
-        throw new ApiException(Response.Status.FORBIDDEN, "Usuario sem permissao para alterar este chamado.");
+        throw new ApiException(Response.Status.FORBIDDEN, "Usuário sem permissão para alterar este chamado.");
     }
 
     private User findAssignableTechnician(Long technicianId) {
@@ -200,10 +200,10 @@ public class TicketService {
         }
 
         User user = userRepository.findById(technicianId)
-                .orElseThrow(() -> new ApiException(Response.Status.NOT_FOUND, "Tecnico nao encontrado."));
+                .orElseThrow(() -> new ApiException(Response.Status.NOT_FOUND, "Técnico não encontrado."));
 
         if (user.getRole() != UserRole.ADMIN && user.getRole() != UserRole.TECHNICIAN) {
-            throw new ApiException(Response.Status.BAD_REQUEST, "Usuario informado nao pode receber chamados.");
+            throw new ApiException(Response.Status.BAD_REQUEST, "Usuário informado não pode receber chamados.");
         }
 
         return user;

@@ -29,7 +29,7 @@ public class AuthResource {
 
     @POST
     @Path("/login")
-    public AuthResponse login(@NotNull(message = "Corpo da requisicao e obrigatorio.") @Valid LoginRequest request) {
+    public AuthResponse login(@NotNull(message = "Corpo da requisição é obrigatório.") @Valid LoginRequest request) {
         return authService.login(request);
     }
 

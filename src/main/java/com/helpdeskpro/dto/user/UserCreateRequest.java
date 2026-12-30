@@ -7,20 +7,20 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 public class UserCreateRequest {
-    @NotBlank(message = "Nome e obrigatorio.")
-    @Size(max = 120, message = "Nome deve ter no maximo 120 caracteres.")
+    @NotBlank(message = "Nome é obrigatório.")
+    @Size(max = 120, message = "Nome deve ter no máximo 120 caracteres.")
     private String name;
 
-    @NotBlank(message = "E-mail e obrigatorio.")
-    @Email(message = "E-mail invalido.")
-    @Size(max = 180, message = "E-mail deve ter no maximo 180 caracteres.")
+    @NotBlank(message = "E-mail é obrigatório.")
+    @Email(message = "E-mail inválido.")
+    @Size(max = 180, message = "E-mail deve ter no máximo 180 caracteres.")
     private String email;
 
-    @NotBlank(message = "Senha e obrigatoria.")
+    @NotBlank(message = "Senha é obrigatória.")
     @Size(min = 6, max = 72, message = "Senha deve ter entre 6 e 72 caracteres.")
     private String password;
 
-    @NotNull(message = "Perfil e obrigatorio.")
+    @NotNull(message = "Perfil é obrigatório.")
     private UserRole role;
 
     public String getName() {

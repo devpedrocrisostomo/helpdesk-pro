@@ -30,7 +30,7 @@ public class AuthenticationFilter implements ContainerRequestFilter {
 
         String authorization = requestContext.getHeaderString(HttpHeaders.AUTHORIZATION);
         if (authorization == null || !authorization.startsWith("Bearer ")) {
-            throw new ApiException(Response.Status.UNAUTHORIZED, "Token Bearer obrigatorio.");
+            throw new ApiException(Response.Status.UNAUTHORIZED, "Token Bearer obrigatório.");
         }
 
         String token = authorization.substring("Bearer ".length()).trim();

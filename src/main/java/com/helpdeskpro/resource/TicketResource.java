@@ -39,7 +39,7 @@ public class TicketResource {
     }
 
     @POST
-    public Response create(@NotNull(message = "Corpo da requisicao e obrigatorio.") @Valid TicketRequest request,
+    public Response create(@NotNull(message = "Corpo da requisição é obrigatório.") @Valid TicketRequest request,
                            @Context SecurityContext securityContext,
                            @Context UriInfo uriInfo) {
         TicketResponse response = ticketService.create(request, securityContext);
@@ -63,7 +63,7 @@ public class TicketResource {
     @PUT
     @Path("/{id}")
     public TicketResponse update(@PathParam("id") Long id,
-                                 @NotNull(message = "Corpo da requisicao e obrigatorio.") @Valid TicketRequest request,
+                                 @NotNull(message = "Corpo da requisição é obrigatório.") @Valid TicketRequest request,
                                  @Context SecurityContext securityContext) {
         return ticketService.update(id, request, securityContext);
     }
@@ -71,7 +71,7 @@ public class TicketResource {
     @PATCH
     @Path("/{id}/status")
     public TicketResponse changeStatus(@PathParam("id") Long id,
-                                       @NotNull(message = "Corpo da requisicao e obrigatorio.") @Valid ChangeTicketStatusRequest request,
+                                       @NotNull(message = "Corpo da requisição é obrigatório.") @Valid ChangeTicketStatusRequest request,
                                        @Context SecurityContext securityContext) {
         return ticketService.changeStatus(id, request, securityContext);
     }
@@ -79,7 +79,7 @@ public class TicketResource {
     @PATCH
     @Path("/{id}/assignment")
     public TicketResponse assign(@PathParam("id") Long id,
-                                 @NotNull(message = "Corpo da requisicao e obrigatorio.") @Valid AssignTicketRequest request,
+                                 @NotNull(message = "Corpo da requisição é obrigatório.") @Valid AssignTicketRequest request,
                                  @Context SecurityContext securityContext) {
         return ticketService.assign(id, request, securityContext);
     }

@@ -5,20 +5,20 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 public class ClientRequest {
-    @NotBlank(message = "Nome e obrigatorio.")
-    @Size(max = 140, message = "Nome deve ter no maximo 140 caracteres.")
+    @NotBlank(message = "Nome é obrigatório.")
+    @Size(max = 140, message = "Nome deve ter no máximo 140 caracteres.")
     private String name;
 
-    @NotBlank(message = "E-mail e obrigatorio.")
-    @Email(message = "E-mail invalido.")
-    @Size(max = 180, message = "E-mail deve ter no maximo 180 caracteres.")
+    @NotBlank(message = "E-mail é obrigatório.")
+    @Email(message = "E-mail inválido.")
+    @Size(max = 180, message = "E-mail deve ter no máximo 180 caracteres.")
     private String email;
 
-    @Size(max = 30, message = "Telefone deve ter no maximo 30 caracteres.")
+    @Size(max = 30, message = "Telefone deve ter no máximo 30 caracteres.")
     private String phone;
 
-    @NotBlank(message = "Documento e obrigatorio.")
-    @Size(max = 40, message = "Documento deve ter no maximo 40 caracteres.")
+    @NotBlank(message = "Documento é obrigatório.")
+    @Size(max = 40, message = "Documento deve ter no máximo 40 caracteres.")
     private String document;
 
     public String getName() {

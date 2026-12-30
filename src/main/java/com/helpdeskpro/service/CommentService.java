@@ -60,12 +60,12 @@ public class CommentService {
         ensureCanReadTicket(ticket, currentUser);
         Comment comment = commentRepository.findById(commentId)
                 .filter(found -> found.getTicket().getId().equals(ticketId))
-                .orElseThrow(() -> new ApiException(Response.Status.NOT_FOUND, "Comentario nao encontrado."));
+                .orElseThrow(() -> new ApiException(Response.Status.NOT_FOUND, "Comentário não encontrado."));
 
         boolean isAuthor = comment.getAuthor().getId().equals(currentUser.getId());
         boolean isAdmin = currentUser.getRole() == UserRole.ADMIN;
         if (!isAuthor && !isAdmin) {
-            throw new ApiException(Response.Status.FORBIDDEN, "Somente o autor ou um administrador pode remover este comentario.");
+            throw new ApiException(Response.Status.FORBIDDEN, "Somente o autor ou um administrador pode remover este comentário.");
         }
 
         commentRepository.delete(comment);
@@ -73,7 +73,7 @@ public class CommentService {
 
     private Ticket ensureTicketExists(Long ticketId) {
         return ticketRepository.findById(ticketId)
-                .orElseThrow(() -> new ApiException(Response.Status.NOT_FOUND, "Chamado nao encontrado."));
+                .orElseThrow(() -> new ApiException(Response.Status.NOT_FOUND, "Chamado não encontrado."));
     }
 
     private void ensureCanReadTicket(Ticket ticket, User currentUser) {
@@ -89,6 +89,6 @@ public class CommentService {
                 && ticket.getClient().getEmail().equalsIgnoreCase(currentUser.getEmail())) {
             return;
         }
-        throw new ApiException(Response.Status.FORBIDDEN, "Usuario sem permissao para acessar comentarios deste chamado.");
+        throw new ApiException(Response.Status.FORBIDDEN, "Usuário sem permissão para acessar comentários deste chamado.");
     }
 }

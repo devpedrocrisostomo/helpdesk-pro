@@ -80,17 +80,17 @@ public class ClientService {
 
     Client getClient(Long id) {
         return clientRepository.findById(id)
-                .orElseThrow(() -> new ApiException(Response.Status.NOT_FOUND, "Cliente nao encontrado."));
+                .orElseThrow(() -> new ApiException(Response.Status.NOT_FOUND, "Cliente não encontrado."));
     }
 
     Client getClientForUser(User user) {
         return clientRepository.findByEmail(user.getEmail())
-                .orElseThrow(() -> new ApiException(Response.Status.FORBIDDEN, "Usuario cliente nao possui cadastro de cliente vinculado."));
+                .orElseThrow(() -> new ApiException(Response.Status.FORBIDDEN, "Usuário cliente não possui cadastro de cliente vinculado."));
     }
 
     private void ensureCanRead(Client client, User currentUser) {
         if (currentUser.getRole() == UserRole.CLIENT && !client.getEmail().equalsIgnoreCase(currentUser.getEmail())) {
-            throw new ApiException(Response.Status.FORBIDDEN, "Cliente sem permissao para acessar este cadastro.");
+            throw new ApiException(Response.Status.FORBIDDEN, "Cliente sem permissão para acessar este cadastro.");
         }
     }
 
@@ -105,7 +105,7 @@ public class ClientService {
         clientRepository.findByEmail(normalizeEmail(email))
                 .filter(client -> !client.getId().equals(currentClientId))
                 .ifPresent(client -> {
-                    throw new ApiException(Response.Status.CONFLICT, "Ja existe cliente com este e-mail.");
+                    throw new ApiException(Response.Status.CONFLICT, "Já existe cliente com este e-mail.");
                 });
     }
 
@@ -113,7 +113,7 @@ public class ClientService {
         clientRepository.findByDocument(document.trim())
                 .filter(client -> !client.getId().equals(currentClientId))
                 .ifPresent(client -> {
-                    throw new ApiException(Response.Status.CONFLICT, "Ja existe cliente com este documento.");
+                    throw new ApiException(Response.Status.CONFLICT, "Já existe cliente com este documento.");
                 });
     }
 

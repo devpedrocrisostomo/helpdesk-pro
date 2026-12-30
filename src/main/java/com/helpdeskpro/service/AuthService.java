@@ -38,7 +38,7 @@ public class AuthService {
     }
 
     private ApiException invalidCredentials() {
-        return new ApiException(Response.Status.UNAUTHORIZED, "E-mail ou senha invalidos.");
+        return new ApiException(Response.Status.UNAUTHORIZED, "E-mail ou senha inválidos.");
     }
 
     private String normalizeEmail(String email) {

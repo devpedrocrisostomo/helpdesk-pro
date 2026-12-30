@@ -36,7 +36,7 @@ public class UserResource {
     }
 
     @POST
-    public Response create(@NotNull(message = "Corpo da requisicao e obrigatorio.") @Valid UserCreateRequest request,
+    public Response create(@NotNull(message = "Corpo da requisição é obrigatório.") @Valid UserCreateRequest request,
                            @Context SecurityContext securityContext,
                            @Context UriInfo uriInfo) {
         UserResponse response = userService.create(request, securityContext);
@@ -54,7 +54,7 @@ public class UserResource {
     @PUT
     @Path("/{id}")
     public UserResponse update(@PathParam("id") Long id,
-                               @NotNull(message = "Corpo da requisicao e obrigatorio.") @Valid UserUpdateRequest request,
+                               @NotNull(message = "Corpo da requisição é obrigatório.") @Valid UserUpdateRequest request,
                                @Context SecurityContext securityContext) {
         return userService.update(id, request, securityContext);
     }
