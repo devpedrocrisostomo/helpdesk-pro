@@ -4,6 +4,8 @@
 
 Sistema de gestão de chamados técnicos: API REST em Java 21 e Jakarta EE, banco PostgreSQL e frontend web servido pelo WildFly.
 
+![Painel do HelpDesk Pro com totais e chamados recentes](docs/dashboard.png)
+
 ## O que o sistema faz
 
 - Abertura, atribuição e acompanhamento de chamados, com prioridade, status e histórico de mudanças.
@@ -11,6 +13,8 @@ Sistema de gestão de chamados técnicos: API REST em Java 21 e Jakarta EE, banc
 - Comentários por chamado e painel com totais por status e prioridade.
 - Autenticação com JWT e senhas protegidas com BCrypt.
 - Ambiente completo com Docker Compose.
+
+![Técnico atualizando o status e comentando um chamado](docs/chamado.png)
 
 ## Stack
 
@@ -28,14 +32,14 @@ Sistema de gestão de chamados técnicos: API REST em Java 21 e Jakarta EE, banc
 
 ```text
 src/main/java/com/helpdeskpro/
-  config/       Aplicacao JAX-RS, CORS e configuracoes por env
-  dto/          Contratos de entrada e saida
+  config/       Aplicação JAX-RS, CORS e configurações por env
+  dto/          Contratos de entrada e saída
   exception/    Tratamento global de erros
   model/        Entidades JPA e enums
   repository/   Acesso a dados com EntityManager
   resource/     Controllers REST
   security/     JWT, contexto autenticado e hashing de senha
-  service/      Regras de negocio
+  service/      Regras de negócio
 ```
 
 ## Rodar com Docker
@@ -45,16 +49,16 @@ cp .env.example .env
 docker compose up --build
 ```
 
-Servicos locais:
+Serviços locais:
 
 - Frontend web: http://localhost:8081
 - API: http://localhost:8081/api
 - Health check: http://localhost:8081/api/health
 - PostgreSQL: `localhost:5433`
 
-O container cria automaticamente um usuario admin inicial quando nao houver usuario com o e-mail configurado.
+O container cria automaticamente um usuário admin inicial quando não houver usuário com o e-mail configurado.
 
-Credenciais padrao de desenvolvimento:
+Credenciais padrão de desenvolvimento:
 
 - E-mail: `admin@helpdeskpro.local`
 - Senha: `admin123`
@@ -94,16 +98,16 @@ Resposta:
 }
 ```
 
-### Usuario autenticado
+### Usuário autenticado
 
 ```bash
 curl http://localhost:8081/api/auth/me \
   -H "Authorization: Bearer SEU_TOKEN"
 ```
 
-### Usuarios
+### Usuários
 
-Todos os endpoints abaixo exigem usuario `ADMIN`.
+Todos os endpoints abaixo exigem usuário `ADMIN`.
 
 ```bash
 curl -X POST http://localhost:8081/api/users \
@@ -161,7 +165,7 @@ Endpoints:
 - `DELETE /api/tickets/{id}`
 - `GET /api/tickets/dashboard`
 
-### Comentarios
+### Comentários
 
 Todos os endpoints abaixo exigem `Authorization: Bearer SEU_TOKEN`.
 
@@ -178,62 +182,36 @@ Endpoints:
 - `POST /api/tickets/{ticketId}/comments`
 - `DELETE /api/tickets/{ticketId}/comments/{commentId}`
 
-## Permissoes por perfil
+## Permissões por perfil
 
-Perfis disponiveis:
+Perfis disponíveis:
 
-- `ADMIN`: acesso completo a usuarios, clientes, chamados, atribuicoes, status e comentarios.
-- `TECHNICIAN`: visualiza clientes em modo leitura e atua somente nos chamados atribuidos a ele.
-- `CLIENT`: visualiza o proprio cadastro de cliente, abre chamados para si mesmo e comenta apenas nos proprios chamados.
+- `ADMIN`: acesso completo a usuários, clientes, chamados, atribuições, status e comentários.
+- `TECHNICIAN`: visualiza clientes em modo leitura e atua somente nos chamados atribuídos a ele.
+- `CLIENT`: visualiza o próprio cadastro de cliente, abre chamados para si mesmo e comenta apenas nos próprios chamados.
 
 Regras principais:
 
-- Apenas `ADMIN` gerencia usuarios.
+- Apenas `ADMIN` gerencia usuários.
 - Apenas `ADMIN` cria, edita ou remove clientes.
-- `TECHNICIAN` nao acessa CRUD de usuarios e nao remove chamados.
-- `CLIENT` nao acessa usuarios, nao altera status e nao visualiza chamados de outros clientes.
-- Ao criar um usuario `CLIENT`, o sistema cria automaticamente um cadastro de cliente vinculado ao mesmo e-mail.
+- `TECHNICIAN` não acessa CRUD de usuários e não remove chamados.
+- `CLIENT` não acessa usuários, não altera status e não visualiza chamados de outros clientes.
+- Ao criar um usuário `CLIENT`, o sistema cria automaticamente um cadastro de cliente vinculado ao mesmo e-mail.
 
-## Variaveis de ambiente
+## Variáveis de ambiente
 
 - `JWT_SECRET`: segredo HMAC para assinar tokens. Use pelo menos 32 bytes.
-- `JWT_EXPIRATION_MINUTES`: tempo de expiracao do token.
+- `JWT_EXPIRATION_MINUTES`: tempo de expiração do token.
 - `ADMIN_NAME`: nome do admin inicial.
 - `ADMIN_EMAIL`: e-mail do admin inicial.
 - `ADMIN_PASSWORD`: senha do admin inicial.
 - `CORS_ALLOWED_ORIGINS`: origem permitida para chamadas do frontend.
-- `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`: conexao usada pelo datasource do WildFly.
+- `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`: conexão usada pelo datasource do WildFly.
 
-## Estado atual
+## Próximos passos
 
-Implementado nesta base inicial:
-
-- Projeto Maven WAR com Java 21.
-- Frontend web estatico servido pelo WildFly.
-- Entidades JPA: `User`, `Client`, `Ticket`, `Comment`, `TicketHistory`.
-- Enums de role, prioridade e status.
-- Repositorios base.
-- `persistence.xml` com datasource JTA `java:/jdbc/HelpDeskDS`.
-- Hash de senha com BCrypt.
-- Login com JWT.
-- Filtro Bearer para endpoints protegidos.
-- Endpoint `GET /api/auth/me`.
-- CRUD inicial de clientes.
-- CRUD inicial de chamados.
-- CRUD inicial de usuarios.
-- Atribuicao de tecnico.
-- Mudanca de status com registro em `TicketHistory`.
-- Comentarios por chamado.
-- Dashboard de totais por status e prioridade.
-- Tratamento global de erros em JSON.
-- Docker com PostgreSQL e WildFly.
-- Script SQL inicial com tabelas e indices.
-
-Proximas etapas naturais:
-
-- Filtros e paginacao em listagens.
-- Testes automatizados de permissao por perfil.
-- Testes automatizados de API.
+- Filtros e paginação nas listagens.
+- Testes automatizados da API e das permissões por perfil.
 
 ## Testes
 
