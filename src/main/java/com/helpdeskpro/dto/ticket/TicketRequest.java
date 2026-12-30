@@ -7,21 +7,21 @@ import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
 public class TicketRequest {
-    @NotBlank(message = "Titulo e obrigatorio.")
-    @Size(max = 180, message = "Titulo deve ter no maximo 180 caracteres.")
+    @NotBlank(message = "Título é obrigatório.")
+    @Size(max = 180, message = "Título deve ter no máximo 180 caracteres.")
     private String title;
 
-    @NotBlank(message = "Descricao e obrigatoria.")
+    @NotBlank(message = "Descrição é obrigatória.")
     private String description;
 
-    @NotNull(message = "Prioridade e obrigatoria.")
+    @NotNull(message = "Prioridade é obrigatória.")
     private TicketPriority priority;
 
-    @NotNull(message = "Cliente e obrigatorio.")
+    @NotNull(message = "Cliente é obrigatório.")
     @Positive(message = "Cliente deve ser um ID positivo.")
     private Long clientId;
 
-    @Positive(message = "Tecnico deve ser um ID positivo.")
+    @Positive(message = "Técnico deve ser um ID positivo.")
     private Long assignedTechnicianId;
 
     public String getTitle() {

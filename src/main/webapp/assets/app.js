@@ -16,6 +16,25 @@ const state = {
     message: null
 };
 
+const STATUS_LABELS = {
+    OPEN: "Aberto",
+    IN_PROGRESS: "Em andamento",
+    DONE: "Concluído",
+    CANCELED: "Cancelado"
+};
+
+const PRIORITY_LABELS = {
+    LOW: "Baixa",
+    MEDIUM: "Média",
+    HIGH: "Alta"
+};
+
+const ROLE_LABELS = {
+    ADMIN: "Administrador",
+    TECHNICIAN: "Técnico",
+    CLIENT: "Cliente"
+};
+
 const app = document.getElementById("app");
 
 document.addEventListener("DOMContentLoaded", init);
@@ -68,7 +87,7 @@ async function api(path, options = {}) {
 
     if (!response.ok) {
         const details = data && Array.isArray(data.details) ? ` ${data.details.join(" ")}` : "";
-        throw new Error(`${data && data.message ? data.message : "Erro na requisicao."}${details}`);
+        throw new Error(`${data && data.message ? data.message : "Erro na requisição."}${details}`);
     }
 
     return data;
@@ -116,18 +135,18 @@ function renderLogin() {
         <main class="login-page">
             <section class="login-brand">
                 <img class="login-logo" src="/assets/helpdesk-pro-logo.png" alt="HelpDesk Pro">
-                <h1>Atendimento eficiente. Solucoes inteligentes.</h1>
-                <p>Operacao de chamados, clientes e equipe tecnica em um painel direto para atendimento.</p>
+                <h1>Atendimento eficiente. Soluções inteligentes.</h1>
+                <p>Operação de chamados, clientes e equipe técnica em um painel direto para atendimento.</p>
             </section>
             <section class="login-panel">
                 <h2>Entrar</h2>
                 ${renderMessage()}
                 <form id="loginForm" class="form-grid">
                     <label>E-mail
-                        <input name="email" type="email" value="admin@helpdeskpro.local" required>
+                        <input name="email" type="email" autocomplete="username" required>
                     </label>
                     <label>Senha
-                        <input name="password" type="password" value="123456" required>
+                        <input name="password" type="password" autocomplete="current-password" required>
                     </label>
                     <button class="btn primary" type="submit">Entrar</button>
                 </form>
@@ -151,7 +170,7 @@ function renderApp() {
                     ${navButton("dashboard", "Dashboard")}
                     ${navButton("tickets", "Chamados")}
                     ${canViewClientsPage() ? navButton("clients", "Clientes") : ""}
-                    ${canManageUsers() ? navButton("users", "Usuarios") : ""}
+                    ${canManageUsers() ? navButton("users", "Usuários") : ""}
                 </nav>
                 <div class="sidebar-foot">
                     <div>${escapeHtml(state.user.name)}</div>
@@ -190,21 +209,25 @@ function viewTitle() {
         dashboard: "Dashboard",
         tickets: "Chamados",
         clients: "Clientes",
-        users: "Usuarios"
+        users: "Usuários"
     };
     return titles[state.view] || "Dashboard";
 }
 
 function summaryText() {
-    const parts = [`${state.tickets.length} chamados`];
+    const parts = [countLabel(state.tickets.length, "chamado")];
     if (!isClientUser()) {
-        parts.push(`${state.clients.length} clientes`);
+        parts.push(countLabel(state.clients.length, "cliente"));
     }
     if (canManageUsers()) {
-        parts.push(`${state.users.length} usuarios`);
+        parts.push(countLabel(state.users.length, "usuário"));
     }
-    parts.push(`perfil ${state.user.role}`);
+    parts.push(`perfil ${ROLE_LABELS[state.user.role] || state.user.role}`);
     return parts.join(", ");
+}
+
+function countLabel(count, noun) {
+    return `${count} ${noun}${count === 1 ? "" : "s"}`;
 }
 
 function normalizeView() {
@@ -300,7 +323,7 @@ function renderUsers() {
         <div class="grid two">
             <section class="panel">
                 <div class="panel-header">
-                    <h3>${editing ? "Editar usuario" : "Novo usuario"}</h3>
+                    <h3>${editing ? "Editar usuário" : "Novo usuário"}</h3>
                     ${editing ? '<button class="btn" id="cancelUserEdit" type="button">Cancelar</button>' : ""}
                 </div>
                 <div class="panel-body">
@@ -314,36 +337,36 @@ function renderUsers() {
                         <div class="form-row">
                             <label>Perfil
                                 <select name="role" required>
-                                    ${option("ADMIN", "ADMIN", editing && editing.role === "ADMIN")}
-                                    ${option("TECHNICIAN", "TECHNICIAN", editing && editing.role === "TECHNICIAN")}
-                                    ${option("CLIENT", "CLIENT", editing && editing.role === "CLIENT")}
+                                    ${option("ADMIN", ROLE_LABELS.ADMIN, editing && editing.role === "ADMIN")}
+                                    ${option("TECHNICIAN", ROLE_LABELS.TECHNICIAN, editing && editing.role === "TECHNICIAN")}
+                                    ${option("CLIENT", ROLE_LABELS.CLIENT, editing && editing.role === "CLIENT")}
                                 </select>
                             </label>
                             <label>${editing ? "Nova senha" : "Senha"}
                                 <input name="password" type="password" ${editing ? "" : "required"} minlength="6" maxlength="72">
                             </label>
                         </div>
-                        <button class="btn primary" type="submit">${editing ? "Salvar usuario" : "Criar usuario"}</button>
+                        <button class="btn primary" type="submit">${editing ? "Salvar usuário" : "Criar usuário"}</button>
                     </form>
                 </div>
             </section>
             <section class="panel">
-                <div class="panel-header"><h3>Usuarios cadastrados</h3></div>
+                <div class="panel-header"><h3>Usuários cadastrados</h3></div>
                 <div class="table-wrap">
                     <table>
-                        <thead><tr><th>Nome</th><th>E-mail</th><th>Perfil</th><th>Acoes</th></tr></thead>
+                        <thead><tr><th>Nome</th><th>E-mail</th><th>Perfil</th><th>Ações</th></tr></thead>
                         <tbody>
                             ${state.users.map((user) => `
                                 <tr>
                                     <td>${escapeHtml(user.name)}</td>
                                     <td>${escapeHtml(user.email)}</td>
-                                    <td><span class="tag">${escapeHtml(user.role)}</span></td>
+                                    <td><span class="tag">${escapeHtml(ROLE_LABELS[user.role] || user.role)}</span></td>
                                     <td class="actions">
                                         <button class="btn" data-edit-user="${user.id}" type="button">Editar</button>
                                         <button class="btn danger" data-delete-user="${user.id}" type="button">Remover</button>
                                     </td>
                                 </tr>
-                            `).join("") || '<tr><td colspan="4"><div class="empty">Nenhum usuario cadastrado.</div></td></tr>'}
+                            `).join("") || '<tr><td colspan="4"><div class="empty">Nenhum usuário cadastrado.</div></td></tr>'}
                         </tbody>
                     </table>
                 </div>
@@ -385,7 +408,7 @@ function renderClients() {
                 <div class="panel-header"><h3>Clientes cadastrados</h3></div>
                 <div class="table-wrap">
                     <table>
-                        <thead><tr><th>Nome</th><th>E-mail</th><th>Documento</th><th>Acoes</th></tr></thead>
+                        <thead><tr><th>Nome</th><th>E-mail</th><th>Documento</th><th>Ações</th></tr></thead>
                         <tbody>
                             ${state.clients.map((client) => `
                                 <tr>
@@ -422,18 +445,18 @@ function renderTickets() {
                     </div>
                     <div class="panel-body">
                         <form id="ticketForm" class="form-grid">
-                            <label>Titulo
+                            <label>Título
                                 <input name="title" value="${escapeAttr(editing ? editing.title : "")}" required maxlength="180">
                             </label>
-                            <label>Descricao
+                            <label>Descrição
                                 <textarea name="description" required>${escapeHtml(editing ? editing.description : "")}</textarea>
                             </label>
                             <div class="form-row">
                                 <label>Prioridade
                                     <select name="priority" required>
-                                        ${option("LOW", "LOW", editing && editing.priority === "LOW")}
-                                        ${option("MEDIUM", "MEDIUM", editing && editing.priority === "MEDIUM")}
-                                        ${option("HIGH", "HIGH", editing && editing.priority === "HIGH")}
+                                        ${option("LOW", PRIORITY_LABELS.LOW, editing && editing.priority === "LOW")}
+                                        ${option("MEDIUM", PRIORITY_LABELS.MEDIUM, editing && editing.priority === "MEDIUM")}
+                                        ${option("HIGH", PRIORITY_LABELS.HIGH, editing && editing.priority === "HIGH")}
                                     </select>
                                 </label>
                                 ${isClientUser() ? `<input type="hidden" name="clientId" value="${escapeAttr(String(selectedClientId))}">` : `<label>Cliente
@@ -443,10 +466,10 @@ function renderTickets() {
                                     </select>
                                 </label>`}
                             </div>
-                            ${canAssignTickets() ? `<label>Tecnico
+                            ${canAssignTickets() ? `<label>Técnico
                                 <select name="assignedTechnicianId">
-                                    <option value="">Sem tecnico</option>
-                                    ${assignableUsers().map((user) => option(user.id, `${user.name} (${user.role})`, editing && editing.assignedTechnician && editing.assignedTechnician.id === user.id)).join("")}
+                                    <option value="">Sem técnico</option>
+                                    ${assignableUsers().map((user) => option(user.id, `${user.name} (${ROLE_LABELS[user.role] || user.role})`, editing && editing.assignedTechnician && editing.assignedTechnician.id === user.id)).join("")}
                                 </select>
                             </label>` : ""}
                             <button class="btn primary" type="submit">${editing ? "Salvar chamado" : "Criar chamado"}</button>
@@ -494,17 +517,17 @@ function ticketDetail(ticket) {
                 ${canChangeTicketStatus() ? `
                 <label>Status
                     <select data-ticket-status="${ticket.id}">
-                        ${option("OPEN", "OPEN", ticket.status === "OPEN")}
-                        ${option("IN_PROGRESS", "IN_PROGRESS", ticket.status === "IN_PROGRESS")}
-                        ${option("DONE", "DONE", ticket.status === "DONE")}
-                        ${option("CANCELED", "CANCELED", ticket.status === "CANCELED")}
+                        ${option("OPEN", STATUS_LABELS.OPEN, ticket.status === "OPEN")}
+                        ${option("IN_PROGRESS", STATUS_LABELS.IN_PROGRESS, ticket.status === "IN_PROGRESS")}
+                        ${option("DONE", STATUS_LABELS.DONE, ticket.status === "DONE")}
+                        ${option("CANCELED", STATUS_LABELS.CANCELED, ticket.status === "CANCELED")}
                     </select>
                 </label>` : ""}
                 ${canAssignTickets() ? `
-                <label>Tecnico
+                <label>Técnico
                     <select data-ticket-assignment="${ticket.id}">
-                        <option value="">Sem tecnico</option>
-                        ${assignableUsers().map((user) => option(user.id, `${user.name} (${user.role})`, ticket.assignedTechnician && ticket.assignedTechnician.id === user.id)).join("")}
+                        <option value="">Sem técnico</option>
+                        ${assignableUsers().map((user) => option(user.id, `${user.name} (${ROLE_LABELS[user.role] || user.role})`, ticket.assignedTechnician && ticket.assignedTechnician.id === user.id)).join("")}
                     </select>
                 </label>` : ""}
             </div>` : ""}
@@ -514,7 +537,7 @@ function ticketDetail(ticket) {
                 <div class="muted">${escapeHtml(ticket.client.email)}</div>
             </div>
             <div>
-                <div class="muted">Descricao</div>
+                <div class="muted">Descrição</div>
                 <p>${escapeHtml(ticket.description)}</p>
             </div>
             <div class="actions">
@@ -523,7 +546,7 @@ function ticketDetail(ticket) {
                 <span class="tag">${formatDate(ticket.updatedAt)}</span>
             </div>
             <div>
-                <h3>Comentarios</h3>
+                <h3>Comentários</h3>
                 <div class="comment-list">
                     ${state.comments.map((comment) => `
                         <div class="comment">
@@ -533,13 +556,13 @@ function ticketDetail(ticket) {
                             </div>
                             <div>${escapeHtml(comment.message)}</div>
                         </div>
-                    `).join("") || '<div class="empty">Nenhum comentario neste chamado.</div>'}
+                    `).join("") || '<div class="empty">Nenhum comentário neste chamado.</div>'}
                 </div>
                 <form id="commentForm" class="form-grid">
                     <label>Mensagem
                         <textarea name="message" required maxlength="5000"></textarea>
                     </label>
-                    <button class="btn primary" type="submit">Adicionar comentario</button>
+                    <button class="btn primary" type="submit">Adicionar comentário</button>
                 </form>
             </div>
         </div>
@@ -549,7 +572,7 @@ function ticketDetail(ticket) {
 function ticketTable(tickets, withActions) {
     return `
         <table>
-            <thead><tr><th>Titulo</th><th>Cliente</th><th>Status</th><th>Prioridade</th>${withActions ? "<th>Acoes</th>" : ""}</tr></thead>
+            <thead><tr><th>Título</th><th>Cliente</th><th>Status</th><th>Prioridade</th>${withActions ? "<th>Ações</th>" : ""}</tr></thead>
             <tbody>
                 ${tickets.map((ticket) => `
                     <tr>
@@ -590,6 +613,12 @@ function bindShellEvents() {
         localStorage.removeItem("helpdesk.token");
         state.token = null;
         state.user = null;
+        state.view = "dashboard";
+        state.selectedTicketId = null;
+        state.editingUserId = null;
+        state.editingClientId = null;
+        state.editingTicketId = null;
+        clearMessage();
         renderLogin();
     });
 }
@@ -656,10 +685,10 @@ async function handleSaveUser(event) {
     await runAction(async () => {
         if (state.editingUserId) {
             await api(`/users/${state.editingUserId}`, { method: "PUT", body });
-            setMessage("ok", "Usuario atualizado.");
+            setMessage("ok", "Usuário atualizado.");
         } else {
             await api("/users", { method: "POST", body });
-            setMessage("ok", "Usuario criado.");
+            setMessage("ok", "Usuário criado.");
         }
         state.editingUserId = null;
         await loadData();
@@ -667,10 +696,10 @@ async function handleSaveUser(event) {
 }
 
 async function handleDeleteUser(id) {
-    if (!window.confirm("Remover este usuario?")) return;
+    if (!window.confirm("Remover este usuário?")) return;
     await runAction(async () => {
         await api(`/users/${id}`, { method: "DELETE" });
-        setMessage("ok", "Usuario removido.");
+        setMessage("ok", "Usuário removido.");
         await loadData();
     });
 }
@@ -764,7 +793,7 @@ async function handleChangeStatus(id, status) {
 async function handleAssignTicket(id, technicianId) {
     await runAction(async () => {
         await api(`/tickets/${id}/assignment`, { method: "PATCH", body: { technicianId: nullableNumber(technicianId) } });
-        setMessage("ok", "Atribuicao atualizada.");
+        setMessage("ok", "Atribuição atualizada.");
         await loadData();
     });
 }
@@ -777,17 +806,17 @@ async function handleSaveComment(event) {
             method: "POST",
             body: { message: form.get("message") }
         });
-        setMessage("ok", "Comentario adicionado.");
+        setMessage("ok", "Comentário adicionado.");
         await loadComments();
         renderApp();
     });
 }
 
 async function handleDeleteComment(commentId) {
-    if (!window.confirm("Remover este comentario?")) return;
+    if (!window.confirm("Remover este comentário?")) return;
     await runAction(async () => {
         await api(`/tickets/${state.selectedTicketId}/comments/${commentId}`, { method: "DELETE" });
-        setMessage("ok", "Comentario removido.");
+        setMessage("ok", "Comentário removido.");
         await loadComments();
         renderApp();
     });
@@ -822,7 +851,7 @@ function statusTag(status) {
         DONE: "done",
         CANCELED: ""
     };
-    return `<span class="tag ${classes[status] || ""}">${escapeHtml(status)}</span>`;
+    return `<span class="tag ${classes[status] || ""}">${escapeHtml(STATUS_LABELS[status] || status)}</span>`;
 }
 
 function priorityTag(priority) {
@@ -831,7 +860,7 @@ function priorityTag(priority) {
         MEDIUM: "medium",
         HIGH: "high"
     };
-    return `<span class="tag ${classes[priority] || ""}">${escapeHtml(priority)}</span>`;
+    return `<span class="tag ${classes[priority] || ""}">${escapeHtml(PRIORITY_LABELS[priority] || priority)}</span>`;
 }
 
 function formatDate(value) {

@@ -52,7 +52,7 @@ public class JwtService {
             String role = claims.get("role", String.class);
             return new JwtClaims(userId.longValue(), claims.getSubject(), UserRole.valueOf(role));
         } catch (JwtException | IllegalArgumentException | NullPointerException exception) {
-            throw new ApiException(Response.Status.UNAUTHORIZED, "Token invalido ou expirado.");
+            throw new ApiException(Response.Status.UNAUTHORIZED, "Token inválido ou expirado.");
         }
     }
 

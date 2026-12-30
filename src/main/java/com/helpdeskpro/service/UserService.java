@@ -45,11 +45,11 @@ public class UserService {
 
     public User getCurrentUser(SecurityContext securityContext) {
         if (securityContext == null || !(securityContext.getUserPrincipal() instanceof AuthenticatedUser authenticatedUser)) {
-            throw new ApiException(Response.Status.UNAUTHORIZED, "Usuario nao autenticado.");
+            throw new ApiException(Response.Status.UNAUTHORIZED, "Usuário não autenticado.");
         }
 
         return userRepository.findById(authenticatedUser.id())
-                .orElseThrow(() -> new ApiException(Response.Status.UNAUTHORIZED, "Usuario nao encontrado."));
+                .orElseThrow(() -> new ApiException(Response.Status.UNAUTHORIZED, "Usuário não encontrado."));
     }
 
     public List<UserResponse> findAll(SecurityContext securityContext) {
@@ -102,19 +102,19 @@ public class UserService {
     public void delete(Long id, SecurityContext securityContext) {
         User currentUser = requireAdmin(securityContext);
         if (currentUser.getId().equals(id)) {
-            throw new ApiException(Response.Status.BAD_REQUEST, "Usuario autenticado nao pode remover a propria conta.");
+            throw new ApiException(Response.Status.BAD_REQUEST, "Usuário autenticado não pode remover a própria conta.");
         }
         if (ticketRepository.countByAssignedTechnicianId(id) > 0
                 || commentRepository.countByAuthorId(id) > 0
                 || ticketHistoryRepository.countByChangedById(id) > 0) {
-            throw new ApiException(Response.Status.CONFLICT, "Usuario possui registros vinculados.");
+            throw new ApiException(Response.Status.CONFLICT, "Usuário possui registros vinculados.");
         }
         userRepository.delete(getUser(id));
     }
 
     User getUser(Long id) {
         return userRepository.findById(id)
-                .orElseThrow(() -> new ApiException(Response.Status.NOT_FOUND, "Usuario nao encontrado."));
+                .orElseThrow(() -> new ApiException(Response.Status.NOT_FOUND, "Usuário não encontrado."));
     }
 
     public User requireAdmin(SecurityContext securityContext) {
@@ -129,7 +129,7 @@ public class UserService {
         User currentUser = getCurrentUser(securityContext);
         boolean allowed = Arrays.stream(roles).anyMatch(role -> role == currentUser.getRole());
         if (!allowed) {
-            throw new ApiException(Response.Status.FORBIDDEN, "Perfil sem permissao para esta acao.");
+            throw new ApiException(Response.Status.FORBIDDEN, "Perfil sem permissão para esta ação.");
         }
         return currentUser;
     }
@@ -164,7 +164,7 @@ public class UserService {
         userRepository.findByEmail(normalizeEmail(email))
                 .filter(user -> !user.getId().equals(currentUserId))
                 .ifPresent(user -> {
-                    throw new ApiException(Response.Status.CONFLICT, "Ja existe usuario com este e-mail.");
+                    throw new ApiException(Response.Status.CONFLICT, "Já existe usuário com este e-mail.");
                 });
     }
 

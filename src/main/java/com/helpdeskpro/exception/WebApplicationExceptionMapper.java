@@ -12,7 +12,7 @@ public class WebApplicationExceptionMapper implements ExceptionMapper<WebApplica
     public Response toResponse(WebApplicationException exception) {
         int status = exception.getResponse().getStatus();
         String message = exception.getMessage() == null || exception.getMessage().isBlank()
-                ? "Erro na requisicao."
+                ? "Erro na requisição."
                 : exception.getMessage();
 
         return Response.status(status)
