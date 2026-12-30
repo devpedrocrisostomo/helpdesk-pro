@@ -36,7 +36,7 @@ public class CommentResource {
 
     @POST
     public Response create(@PathParam("ticketId") Long ticketId,
-                           @NotNull(message = "Corpo da requisicao e obrigatorio.") @Valid CommentRequest request,
+                           @NotNull(message = "Corpo da requisição é obrigatório.") @Valid CommentRequest request,
                            @Context SecurityContext securityContext,
                            @Context UriInfo uriInfo) {
         CommentResponse response = commentService.create(ticketId, request, securityContext);

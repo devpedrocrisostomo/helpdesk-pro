@@ -394,6 +394,23 @@ th {
     background: #f8fafc;
 }
 
+td {
+    overflow-wrap: anywhere;
+}
+
+td.actions {
+    display: table-cell;
+    white-space: nowrap;
+}
+
+td .tag {
+    white-space: nowrap;
+}
+
+td.actions .btn {
+    padding-inline: 10px;
+}
+
 tr:hover td {
     background: #fbfdff;
 }

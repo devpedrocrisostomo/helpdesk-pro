@@ -35,7 +35,7 @@ public class ClientResource {
     }
 
     @POST
-    public Response create(@NotNull(message = "Corpo da requisicao e obrigatorio.") @Valid ClientRequest request,
+    public Response create(@NotNull(message = "Corpo da requisição é obrigatório.") @Valid ClientRequest request,
                            @Context SecurityContext securityContext,
                            @Context UriInfo uriInfo) {
         ClientResponse response = clientService.create(request, securityContext);
@@ -53,7 +53,7 @@ public class ClientResource {
     @PUT
     @Path("/{id}")
     public ClientResponse update(@PathParam("id") Long id,
-                                 @NotNull(message = "Corpo da requisicao e obrigatorio.") @Valid ClientRequest request,
+                                 @NotNull(message = "Corpo da requisição é obrigatório.") @Valid ClientRequest request,
                                  @Context SecurityContext securityContext) {
         return clientService.update(id, request, securityContext);
     }

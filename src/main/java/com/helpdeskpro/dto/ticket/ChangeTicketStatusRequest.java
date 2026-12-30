@@ -4,7 +4,7 @@ import com.helpdeskpro.model.enums.TicketStatus;
 import jakarta.validation.constraints.NotNull;
 
 public class ChangeTicketStatusRequest {
-    @NotNull(message = "Status e obrigatorio.")
+    @NotNull(message = "Status é obrigatório.")
     private TicketStatus status;
 
     public TicketStatus getStatus() {
